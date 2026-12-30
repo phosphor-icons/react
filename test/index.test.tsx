@@ -84,6 +84,19 @@ describe("All icon weights render", () => {
   });
 });
 
+describe("IconContext", () => {
+  it("keeps the default size when the provider only sets a weight", () => {
+    const { getByTestId } = render(
+      <Icons.IconContext.Provider value={{ weight: "bold" }}>
+        <Icons.PlayIcon data-testid="play" />
+      </Icons.IconContext.Provider>
+    );
+    const icon = getByTestId("play");
+    expect(icon.getAttribute("width")).toBe("1em");
+    expect(icon.getAttribute("height")).toBe("1em");
+  });
+});
+
 describe("Custom icons can be rendered", () => {
   const weights = new Map<IconWeight, ReactElement>([
     [

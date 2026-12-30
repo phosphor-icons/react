@@ -22,7 +22,7 @@ const IconBase = React.forwardRef<SVGSVGElement, IconBaseProps>(
 
     const {
       color: contextColor = "currentColor",
-      size: contextSize,
+      size: contextSize = "1em",
       weight: contextWeight = "regular",
       mirrored: contextMirrored = false,
       ...restContext
